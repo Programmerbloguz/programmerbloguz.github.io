@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gayratbek Toshmuhammedov — Full-Stack Developer</title>
+<meta name="description" content="Biznes uchun saytlar, admin panellar va Telegram botlar. Websites, admin panels and Telegram bots for small businesses.">
+<meta property="og:title" content="Gayratbek Toshmuhammedov — Full-Stack Developer">
+<meta property="og:description" content="Websites, admin panels (CRM) and Telegram bots for small businesses.">
+<meta property="og:image" content="img/gym-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0d10;--bg2:#14161b;--card:#171a20;--line:#262a33;--tx:#eef0f4;--mut:#9aa1ad;--acc:#7c9cff;--acc2:#5ee6b5;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(12,13,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0c0d10;font-size:15px}
+.nav nav{display:flex;gap:22px;color:var(--mut);font-size:14px;font-weight:500}
+.nav nav a:hover{color:var(--tx)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--mut);font:600 12px Inter;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--tx);color:var(--bg)}
+/* hero */
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(124,156,255,.18),transparent 60%);pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--bg2)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(94,230,181,.15)}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:22px 0 18px;max-width:880px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:640px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--tx);color:var(--bg)}
+.btn.s{border:1px solid var(--line);background:var(--bg2)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:30px;letter-spacing:-.02em}
+.stats span{color:var(--mut);font-size:14px}
+/* sections */
+section{padding:72px 0}
+.kick{color:var(--acc);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin:8px 0 36px;line-height:1.15}
+/* projects */
+.proj{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;padding:36px;background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:28px}
+.proj:nth-child(even){grid-template-columns:1fr 1.25fr}
+.proj:nth-child(even) .shots{order:2}
+.shots{position:relative;padding-right:56px;padding-bottom:28px}
+.shots .d{border-radius:12px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45);aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.shots .m{position:absolute;right:0;bottom:0;width:27%;border-radius:16px;border:3px solid #2a2e37;box-shadow:0 20px 40px rgba(0,0,0,.55);aspect-ratio:9/19;object-fit:cover;object-position:top}
+.ptype{font-size:12px;color:var(--acc2);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.proj h3{font-size:26px;letter-spacing:-.02em;margin:6px 0 12px;line-height:1.2}
+.proj p{color:var(--mut);font-size:15px}
+.proj ul{list-style:none;margin:16px 0;display:grid;gap:7px;font-size:14px}
+.proj li{display:flex;gap:9px}
+.proj li::before{content:"";flex:0 0 6px;height:6px;margin-top:9px;border-radius:50%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
+.chips span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:#c9ced8}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links .btn{padding:10px 16px;font-size:14px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.svc .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
+.svc h4{font-size:18px;margin-bottom:8px}
+.svc p{color:var(--mut);font-size:14px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.stack span{font-family:"JetBrains Mono",monospace;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+/* contact */
+.contact{text-align:center;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:56px 24px}
+.contact p{color:var(--mut);max-width:520px;margin:0 auto 26px}
+.contact .cta{justify-content:center}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:36px 0 48px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:860px){
+  .nav nav{display:none}
+  .proj,.proj:nth-child(even){grid-template-columns:1fr;padding:22px;gap:24px}
+  .proj:nth-child(even) .shots{order:0}
+  .grid3{grid-template-columns:1fr}
+  .hero{padding:64px 0 48px}
+  .stats{gap:26px}
+}
+html:not([lang=en]) [data-en]{display:none!important}
+html[lang=en] [data-uz]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><b>GT</b><span>Gayratbek T.</span></a>
+    <nav>
+      <a href="#ishlar"><span data-uz>Ishlar</span><span data-en>Work</span></a>
+      <a href="#xizmatlar"><span data-uz>Xizmatlar</span><span data-en>Services</span></a>
+      <a href="#aloqa"><span data-uz>Aloqa</span><span data-en>Contact</span></a>
+    </nav>
+    <div class="lang"><button data-l="uz" class="on">UZ</button><button data-l="en">EN</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="tag rv"><i></i><span data-uz>Yangi loyihalarga ochiqman</span><span data-en>Available for new projects</span></span>
+    <h1 class="rv">
+      <span data-uz>Biznesingiz uchun <em>sotadigan sayt</em>, admin panel va Telegram bot</span>
+      <span data-en>Websites that <em>sell</em>, admin panels and Telegram bots for your business</span>
+    </h1>
+    <p class="lead rv">
+      <span data-uz>Men Gayratbek — full-stack dasturchiman. Kichik bizneslar uchun to'liq tizim quraman: mijoz buyurtma beradigan sayt, xodimlar vaqtini tejaydigan admin panel va mijozni qaytarib keladigan Telegram bot — barchasi bitta tizimda.</span>
+      <span data-en>I'm Gayratbek, a full-stack developer. I build complete systems for small businesses: a website customers order from, an admin panel that saves staff time, and a Telegram bot that brings customers back — all connected.</span>
+    </p>
+    <div class="cta rv">
+      <a class="btn p" href="#ishlar"><span data-uz>Ishlarimni ko'rish</span><span data-en>See my work</span> →</a>
+      <a class="btn s" href="#aloqa"><span data-uz>Bog'lanish</span><span data-en>Get in touch</span></a>
+    </div>
+    <div class="stats rv">
+      <div><b>4</b><span data-uz>tayyor loyiha</span><span data-en>projects shipped</span></div>
+      <div><b>3</b><span data-uz>soha: sport, ovqat, xayriya</span><span data-en>industries: fitness, food, non-profit</span></div>
+      <div><b>UZ · RU · EN</b><span data-uz>ko'p tilli interfeyslar</span><span data-en>multilingual interfaces</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ishlar">
+  <div class="wrap">
+    <div class="kick rv"><span data-uz>Portfolio</span><span data-en>Portfolio</span></div>
+    <h2 class="rv"><span data-uz>Tanlangan ishlar</span><span data-en>Selected work</span></h2>
+
+    <article class="proj rv">
+      <div class="shots"><img class="d" src="img/gym-1.webp" alt="PRIME GYM website" loading="lazy"><img class="m" src="img/gym-m.webp" alt="PRIME GYM mobile" loading="lazy"></div>
+      <div>
+        <div class="ptype"><span data-uz>Sayt + CRM + Telegram bot</span><span data-en>Website + CRM + Telegram bot</span></div>
+        <h3>PRIME GYM — <span data-uz>fitnes klub tizimi</span><span data-en>gym management system</span></h3>
+        <p data-uz>Sport zal uchun to'liq tizim: premium sayt, admin panel va Telegram bot bitta Node.js backendda ishlaydi.</p>
+        <p data-en>A complete system for a fitness club: premium website, admin CRM and Telegram bot on one Node.js backend.</p>
+        <ul data-uz><li>Abonementni onlayn sotib olish, aksiya taymeri, eski narxni ustidan chizish</li><li>A'zolar, tashriflar, to'lovlar aniq vaqti bilan</li><li>Bir bosishda Excel/PDF hisobotlar</li><li>SMS va Telegram orqali avtomatik eslatmalar, SEO</li></ul>
+        <ul data-en><li>Online memberships, promo countdown, anchor pricing</li><li>Members, check-ins, payments with exact timestamps</li><li>One-click Excel/PDF reports</li><li>Automatic SMS & Telegram reminders, local SEO</li></ul>
+        <div class="chips"><span>Node.js</span><span>Express</span><span>Telegram Bot API</span><span>ExcelJS/PDF</span><span>SEO</span></div>
+        <div class="links"><a class="btn p" href="https://programmerbloguz.github.io/primegym-demo/" target="_blank" rel="noopener"><span data-uz>Saytni ko'rish</span><span data-en>Live demo</span> ↗</a><a class="btn s" href="https://programmerbloguz.github.io/primegym-demo/admin/" target="_blank" rel="noopener"><span data-uz>Admin panel</span><span data-en>Admin panel</span> ↗</a></div>
+        <div class="note" data-uz>Demo versiya: ma'lumotlar o'ylab topilgan.</div><div class="note" data-en>Demo build with sample data.</div>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="shots"><img class="d" src="img/cafe-1.webp" alt="S Cafe website" loading="lazy"><img class="m" src="img/cafe-m.webp" alt="S Cafe mobile" loading="lazy"></div>
+      <div>
+        <div class="ptype"><span data-uz>Onlayn buyurtma sayti</span><span data-en>Online ordering website</span></div>
+        <h3>S Cafe — <span data-uz>kafe uchun buyurtma sayti</span><span data-en>cafe ordering site</span></h3>
+        <p data-uz>Marhamatdagi kafe uchun ishlayotgan sayt: menyu, savatcha, yetkazib berish va buyurtmalar Telegramga tushadi.</p>
+        <p data-en>A live site for a cafe in Uzbekistan: menu, cart, delivery, with orders delivered to Telegram.</p>
+        <ul data-uz><li>Menyu, aksiyalar va kombolar, qidiruv</li><li>Savatcha va buyurtma — admin Telegramda darhol ko'radi</li><li>Tugmalar bilan boshqariladigan oddiy admin panel</li></ul>
+        <ul data-en><li>Menu, promos and combos, search</li><li>Cart and checkout — staff get orders in Telegram instantly</li><li>Simple button-driven admin panel</li></ul>
+        <div class="chips"><span>Node.js</span><span>Express</span><span>Telegram webhook</span><span>Responsive</span></div>
+        <div class="links"><a class="btn p" href="https://scafe.alwaysdata.net/" target="_blank" rel="noopener"><span data-uz>Jonli sayt</span><span data-en>Live site</span> ↗</a></div>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="shots"><img class="d" src="img/cafe-2.webp" alt="S Cafe promos" loading="lazy"><img class="m" src="img/bot-m.webp" alt="Telegram Mini App menu" loading="lazy"></div>
+      <div>
+        <div class="ptype"><span data-uz>Telegram bot + Mini App</span><span data-en>Telegram bot + Mini App</span></div>
+        <h3>S Cafe Bot — <span data-uz>Telegram ichida buyurtma</span><span data-en>ordering inside Telegram</span></h3>
+        <p data-uz>Mijoz Telegram ichidagi Mini App menyudan taom tanlaydi, lokatsiya va to'lov turini belgilaydi, buyurtma admin guruhiga tushadi.</p>
+        <p data-en>Customers pick dishes from a Mini App menu inside Telegram, share location and payment type; orders go to the staff group.</p>
+        <ul data-uz><li>O'zbek / rus tili, telefon orqali ro'yxatdan o'tish</li><li>Buyurtma holati: qabul → tayyorlanmoqda → yo'lda → yakun</li><li>Statistika, mahsulot boshqaruvi, ommaviy xabar tarqatish</li></ul>
+        <ul data-en><li>Uzbek / Russian, phone-number sign-up</li><li>Order statuses: accepted → cooking → on the way → done</li><li>Stats, product management, broadcast messages</li></ul>
+        <div class="chips"><span>Python</span><span>aiogram</span><span>Telegram Mini App</span><span>SQLite</span><span>Click/Payme</span></div>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="shots"><img class="d" src="img/mehr-1.webp" alt="Mehr Uyi website" loading="lazy"><img class="m" src="img/mehr-m.webp" alt="Mehr Uyi mobile" loading="lazy"></div>
+      <div>
+        <div class="ptype"><span data-uz>Landing sayt</span><span data-en>Landing website</span></div>
+        <h3>Mehr Uyi — <span data-uz>hayvonlar priyuti</span><span data-en>animal shelter</span></h3>
+        <p data-uz>Hayvonlarni asrab olish priyuti uchun iliq dizayndagi sayt — faqat HTML, CSS va JavaScript.</p>
+        <p data-en>A warm, friendly adoption site for an animal shelter — pure HTML, CSS and JavaScript.</p>
+        <ul data-uz><li>Hayvonlar katalogi va filtrlar, sevimlilar</li><li>Asrab olish arizasi va "Tayyormisiz?" testi</li><li>Telefonga to'liq moslashgan</li></ul>
+        <ul data-en><li>Animal catalog with filters and favorites</li><li>Adoption form and a readiness quiz</li><li>Fully responsive</li></ul>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>No framework</span></div>
+        <div class="links"><a class="btn p" href="mehr-uyi/" target="_blank" rel="noopener"><span data-uz>Saytni ko'rish</span><span data-en>Live demo</span> ↗</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="xizmatlar">
+  <div class="wrap">
+    <div class="kick rv"><span data-uz>Xizmatlar</span><span data-en>Services</span></div>
+    <h2 class="rv"><span data-uz>Nima qila olaman</span><span data-en>What I can build for you</span></h2>
+    <div class="grid3">
+      <div class="svc rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c9cff" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h4><span data-uz>Biznes sayt</span><span data-en>Business website</span></h4><p data-uz>Tez ochiladigan, telefonga mos, Google'da chiqadigan va mijozni harakatga undaydigan sayt.</p><p data-en>Fast, mobile-first, search-friendly websites designed to convert visitors into customers.</p></div>
+      <div class="svc rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5ee6b5" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h4><span data-uz>Admin panel / CRM</span><span data-en>Admin panel / CRM</span></h4><p data-uz>Mijozlar, buyurtmalar, to'lovlar va hisobotlar — Excel/PDF eksport bilan.</p><p data-en>Customers, orders, payments and reports — with Excel/PDF export.</p></div>
+      <div class="svc rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c9cff" stroke-width="2"><path d="M22 3 2 11l7 3 3 7 10-18Z"/></svg></div><h4><span data-uz>Telegram bot</span><span data-en>Telegram bot</span></h4><p data-uz>Buyurtma, eslatma, Mini App menyu va saytga ulangan bildirishnomalar.</p><p data-en>Ordering, reminders, Mini App menus and notifications connected to your site.</p></div>
+    </div>
+    <div class="stack rv"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>Python</span><span>aiogram</span><span>HTML/CSS</span><span>Telegram Bot API</span><span>SQLite / JSON</span><span>Git</span></div>
+  </div>
+</section>
+
+<section id="aloqa">
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="kick"><span data-uz>Aloqa</span><span data-en>Contact</span></div>
+      <h2 style="margin-bottom:14px"><span data-uz>Loyihangiz bormi?</span><span data-en>Have a project in mind?</span></h2>
+      <p data-uz>Nimani qilmoqchi ekaningizni yozing — qanday tizim kerakligi va narxini aytib beraman.</p>
+      <p data-en>Tell me what you need — I'll suggest the right setup and a clear price.</p>
+      <div class="cta">
+        <a class="btn p" href="https://www.upwork.com/freelancers/~014a6b9a43c31a4f49" target="_blank" rel="noopener">Upwork ↗</a>
+        <a class="btn s" href="https://github.com/Programmerbloguz" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y">2026</span> Gayratbek Toshmuhammedov</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('.lang button');
+  function set(l){root.lang=l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});try{localStorage.setItem('lang',l)}catch(e){}}
+  btns.forEach(function(b){b.onclick=function(){set(b.dataset.l)}});
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'').slice(0,2)==='uz'||(navigator.language||'').slice(0,2)==='ru'?'uz':'en'));
+  document.getElementById('y').textContent=new Date().getFullYear();
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

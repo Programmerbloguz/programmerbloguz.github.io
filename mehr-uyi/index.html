@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehr Uyi — Hayvonlarni asrab olish priyuti</title>
+  <meta name="description" content="Mehr Uyi priyuti: it, mushuk va boshqa hayvonlarni asrab oling. Uy kutayotgan do'stlaringiz bilan tanishing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#" class="logo"><span class="logo__icon">🐾</span> Mehr Uyi</a>
+    <nav class="nav" id="nav">
+      <a href="#animals">Hayvonlar</a>
+      <a href="#process">Qanday asrab olish</a>
+      <a href="#quiz">Tayyormisiz?</a>
+      <a href="#help">Yordam berish</a>
+      <a href="#faq">Savollar</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+    <div class="header__actions">
+      <button class="fav-btn" id="favOpen" title="Sevimlilar">❤️ <span id="favCount">0</span></button>
+      <a href="#animals" class="btn btn--primary btn--sm hide-mobile">Do'st tanlash</a>
+      <button class="burger" id="burger" aria-label="Menyu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <span class="badge">🏡 Toshkentdagi hayvonlar priyuti</span>
+      <h1>Har bir dum o'z <span class="accent">uyini</span> kutmoqda</h1>
+      <p>Biz tashlab ketilgan va ko'chada qolgan hayvonlarni qutqaramiz, davolaymiz va ularga mehribon oila topamiz. Sotib olmang — <b>asrab oling!</b></p>
+      <div class="hero__btns">
+        <a href="#animals" class="btn btn--primary">Hayvonlarni ko'rish</a>
+        <a href="#help" class="btn btn--ghost">Yordam berish</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="1240">0</b><span>Uy topgan hayvonlar</span></div>
+        <div class="stat"><b data-count="86">0</b><span>Hozir priyutda</span></div>
+        <div class="stat"><b data-count="150">0</b><span>Ko'ngillilar</span></div>
+      </div>
+    </div>
+    <div class="hero__art">
+      <div class="blob"></div>
+      <div class="hero__emoji e1">🐕</div>
+      <div class="hero__emoji e2">🐈</div>
+      <div class="hero__emoji e3">🐇</div>
+      <div class="hero__card">
+        <span>🎉</span>
+        <div><b>Bugun 3 ta hayvon</b><small>yangi oilasini topdi</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANIMALS ============ -->
+<section class="section" id="animals">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Uy kutayotganlar</span>
+      <h2>Bo'lajak do'stingizni tanlang</h2>
+      <p>Har bir hayvon veterinar ko'rigidan o'tgan. Kartochkani bosib, batafsil ma'lumot oling.</p>
+    </div>
+
+    <div class="filters">
+      <div class="chips" id="typeChips">
+        <button class="chip active" data-type="all">Hammasi</button>
+        <button class="chip" data-type="it">🐕 Itlar</button>
+        <button class="chip" data-type="mushuk">🐈 Mushuklar</button>
+        <button class="chip" data-type="boshqa">🐇 Boshqalar</button>
+      </div>
+      <div class="filters__row">
+        <input type="search" id="search" placeholder="🔍 Ism yoki zot bo'yicha qidirish...">
+        <select id="fAge">
+          <option value="all">Yoshi: barchasi</option>
+          <option value="kichik">Kichik (1 yoshgacha)</option>
+          <option value="yosh">Yosh (1–5)</option>
+          <option value="katta">Katta (5+)</option>
+        </select>
+        <select id="fGender">
+          <option value="all">Jinsi: barchasi</option>
+          <option value="erkak">Erkak</option>
+          <option value="urg'ochi">Urg'ochi</option>
+        </select>
+        <select id="fSize">
+          <option value="all">O'lchami: barchasi</option>
+          <option value="kichik">Kichik</option>
+          <option value="o'rta">O'rta</option>
+          <option value="katta">Katta</option>
+        </select>
+        <label class="check"><input type="checkbox" id="fUrgent"> Shoshilinch</label>
+        <label class="check"><input type="checkbox" id="fKids"> Bolalarga mos</label>
+      </div>
+      <p class="filters__info" id="resultInfo"></p>
+    </div>
+
+    <div class="grid" id="animalGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <div>🔎</div>
+      <p>Bu filtr bo'yicha hayvon topilmadi.</p>
+      <button class="btn btn--ghost btn--sm" id="resetFilters">Filtrlarni tozalash</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section section--tint" id="process">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Oddiy va shaffof</span>
+      <h2>Asrab olish 5 qadamda</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><div class="step__num">1</div><h3>Tanlang</h3><p>Saytdan yoqqan hayvonni tanlang va uning tarixi bilan tanishing.</p></li>
+      <li class="step"><div class="step__num">2</div><h3>Ariza qoldiring</h3><p>Onlayn ariza to'ldiring — 3 daqiqa vaqt oladi.</p></li>
+      <li class="step"><div class="step__num">3</div><h3>Suhbat</h3><p>Mutaxassisimiz qo'ng'iroq qilib, sharoitingiz haqida gaplashadi.</p></li>
+      <li class="step"><div class="step__num">4</div><h3>Tanishuv</h3><p>Priyutga kelib, hayvon bilan uchrashing va birga vaqt o'tkazing.</p></li>
+      <li class="step"><div class="step__num">5</div><h3>Uyga olib keting</h3><p>Shartnoma imzolanadi, veterinar pasporti beriladi. Yangi hayot boshlanadi! 🎉</p></li>
+    </ol>
+
+    <div class="reqs">
+      <div class="req"><h3>✅ Sizdan talab qilinadi</h3>
+        <ul>
+          <li>18 yoshdan katta bo'lish</li>
+          <li>Pasport yoki ID-karta</li>
+          <li>Oila a'zolarining roziligi</li>
+          <li>Ijara uyda — uy egasining ruxsati</li>
+        </ul>
+      </div>
+      <div class="req"><h3>🎁 Siz bilan birga beriladi</h3>
+        <ul>
+          <li>Veterinar pasporti va emlash daftari</li>
+          <li>Birinchi haftalik ozuqa</li>
+          <li>Bepul veterinar maslahati (1 oy)</li>
+          <li>Egalar jamoasi Telegram guruhiga kirish</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="quiz">
+      <div class="quiz__side">
+        <span class="eyebrow">2 daqiqalik test</span>
+        <h2>Uy hayvoniga tayyormisiz?</h2>
+        <p>Hayvon — bu 10–15 yillik mas'uliyat. Testdan o'ting va qaysi hayvon sizga mosligini bilib oling.</p>
+        <div class="quiz__progress"><div id="quizBar"></div></div>
+      </div>
+      <div class="quiz__box" id="quizBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORIES ============ -->
+<section class="section section--tint" id="stories">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Baxtli yakunlar</span>
+      <h2>Ular o'z uyini topdi</h2>
+    </div>
+    <div class="stories" id="storyGrid"></div>
+  </div>
+</section>
+
+<!-- ============ HELP ============ -->
+<section class="section" id="help">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Asrab ola olmasangiz ham</span>
+      <h2>Qanday yordam berish mumkin?</h2>
+    </div>
+
+    <div class="help-cards">
+      <div class="help-card">
+        <div class="help-card__icon">💛</div>
+        <h3>Xayriya</h3>
+        <p>Har bir so'm ozuqa, dori va davolanishga sarflanadi. Hisobotlarni har oy e'lon qilamiz.</p>
+        <div class="amounts" id="amounts">
+          <button data-v="20000">20 000</button>
+          <button data-v="50000" class="active">50 000</button>
+          <button data-v="100000">100 000</button>
+          <button data-v="250000">250 000</button>
+        </div>
+        <p class="amount-hint" id="amountHint"></p>
+        <button class="btn btn--primary btn--block" id="donateBtn">Xayriya qilish</button>
+      </div>
+      <div class="help-card">
+        <div class="help-card__icon">🙋</div>
+        <h3>Ko'ngilli bo'lish</h3>
+        <p>Itlarni sayrga olib chiqish, tozalash, suratga olish yoki ijtimoiy tarmoqlarni yuritishda yordam bering.</p>
+        <ul class="mini-list"><li>Dam olish kunlari 2–3 soat</li><li>16 yoshdan</li><li>Bepul o'quv mashg'uloti</li></ul>
+        <button class="btn btn--ghost btn--block" data-open-form="volunteer">Ko'ngilli bo'laman</button>
+      </div>
+      <div class="help-card">
+        <div class="help-card__icon">🏠</div>
+        <h3>Vaqtincha boqish</h3>
+        <p>Kasallikdan tuzalayotgan yoki kichik hayvonni bir necha hafta uyingizda saqlang. Ozuqa va dori bizdan.</p>
+        <ul class="mini-list"><li>2–8 hafta muddat</li><li>Barcha xarajatlar bizdan</li><li>Doimiy aloqa</li></ul>
+        <button class="btn btn--ghost btn--block" data-open-form="foster">Ariza qoldirish</button>
+      </div>
+    </div>
+
+    <h3 class="needs-title">📦 Priyutga hozir kerak bo'lgan narsalar</h3>
+    <div class="needs" id="needsGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--tint" id="faq">
+  <div class="container container--narrow">
+    <div class="section__head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Ko'p beriladigan savollar</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container contact">
+    <div class="contact__info">
+      <span class="eyebrow">Biz bilan bog'laning</span>
+      <h2>Priyutga mehmonga keling</h2>
+      <ul class="contact__list">
+        <li><span>📍</span><div><b>Manzil</b>Toshkent sh., Yangihayot tumani, Mehr ko'chasi, 12</div></li>
+        <li><span>📞</span><div><b>Telefon</b><a href="tel:+998901234567">+998 90 123 45 67</a></div></li>
+        <li><span>✈️</span><div><b>Telegram</b><a href="#">@mehr_uyi_priyut</a></div></li>
+        <li><span>🕙</span><div><b>Ish vaqti</b>Seshanba–Yakshanba, 10:00–18:00<br><small>Dushanba — sanitariya kuni</small></div></li>
+      </ul>
+      <div class="alert">🚨 <b>Ko'chada yarador hayvon ko'rdingizmi?</b> Darhol qo'ng'iroq qiling: <a href="tel:+998901234567">+998 90 123 45 67</a> (24/7)</div>
+    </div>
+    <form class="card-form" id="contactForm" novalidate>
+      <h3>Savolingiz bormi?</h3>
+      <label>Ismingiz<input name="name" required placeholder="Ismingiz"></label>
+      <label>Telefon<input name="phone" required placeholder="+998 __ ___ __ __" type="tel"></label>
+      <label>Xabar<textarea name="msg" rows="4" required placeholder="Savolingizni yozing..."></textarea></label>
+      <button class="btn btn--primary btn--block" type="submit">Yuborish</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div><a href="#" class="logo logo--light"><span class="logo__icon">🐾</span> Mehr Uyi</a>
+      <p>Tashlab ketilgan hayvonlar uchun mehribon uy. 2018 yildan beri.</p></div>
+    <div class="footer__links">
+      <a href="#animals">Hayvonlar</a><a href="#process">Asrab olish</a><a href="#help">Yordam</a><a href="#contact">Aloqa</a>
+    </div>
+    <p class="footer__copy">© 2026 Mehr Uyi priyuti. Barcha huquqlar himoyalangan.</p>
+  </div>
+</footer>
+
+<!-- ============ MODAL: hayvon batafsil ============ -->
+<div class="modal" id="animalModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="Yopish">✕</button>
+    <div id="animalDetail"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL: ariza ============ -->
+<div class="modal" id="formModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box modal__box--form" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="Yopish">✕</button>
+    <form id="applyForm" novalidate>
+      <h3 id="formTitle">Asrab olish arizasi</h3>
+      <p class="muted" id="formSub"></p>
+      <input type="hidden" name="kind">
+      <input type="hidden" name="animal">
+      <div class="form-grid">
+        <label>To'liq ism *<input name="name" required placeholder="Familiya Ism"></label>
+        <label>Telefon *<input name="phone" type="tel" required placeholder="+998 90 123 45 67"></label>
+        <label>Yoshingiz *<input name="age" type="number" min="16" max="100" required></label>
+        <label>Tuman / shahar *<input name="city" required placeholder="Toshkent, Chilonzor"></label>
+        <label class="only-adopt">Yashash joyi
+          <select name="home"><option>Kvartira</option><option>Hovli uy</option><option>Ijara kvartira</option></select>
+        </label>
+        <label class="only-adopt">Uyda boshqa hayvon bormi?
+          <select name="pets"><option>Yo'q</option><option>Ha, it</option><option>Ha, mushuk</option><option>Ha, boshqa</option></select>
+        </label>
+      </div>
+      <label>Nega aynan shu hayvonni / ishni tanladingiz?<textarea name="why" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="agree" required> Hayvonni hech qachon ko'chaga tashlamaslikka va kerak bo'lsa priyutga qaytarishga roziman *</label>
+      <button class="btn btn--primary btn--block" type="submit">Arizani yuborish</button>
+    </form>
+    <div class="success" id="formSuccess" hidden>
+      <div class="success__icon">🎉</div>
+      <h3>Rahmat! Arizangiz qabul qilindi</h3>
+      <p>Mutaxassisimiz 24 soat ichida siz bilan bog'lanadi.</p>
+      <button class="btn btn--primary" data-close>Yaxshi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: sevimlilar ============ -->
+<div class="modal" id="favModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="Yopish">✕</button>
+    <h3>❤️ Sevimlilarim</h3>
+    <div id="favList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" aria-label="Yuqoriga">↑</button>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
