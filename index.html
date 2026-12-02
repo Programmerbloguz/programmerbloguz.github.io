@@ -70,7 +70,7 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin:8px 0 36px;line-h
 .links .btn{padding:10px 16px;font-size:14px}
 .note{font-size:12px;color:var(--mut);margin-top:10px}
 /* services */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
 .svc .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
 .svc h4{font-size:18px;margin-bottom:8px}
@@ -128,8 +128,8 @@ html[lang=en] [data-uz]{display:none!important}
       <a class="btn s" href="#aloqa"><span data-uz>Bog'lanish</span><span data-en>Get in touch</span></a>
     </div>
     <div class="stats rv">
-      <div><b>4</b><span data-uz>tayyor loyiha</span><span data-en>projects shipped</span></div>
-      <div><b>3</b><span data-uz>soha: sport, ovqat, xayriya</span><span data-en>industries: fitness, food, non-profit</span></div>
+      <div><b>7</b><span data-uz>tayyor loyiha</span><span data-en>projects shipped</span></div>
+      <div><b>S3 · SaaS</b><span data-uz>bulutli texnologiyalar</span><span data-en>cloud & SaaS</span></div>
       <div><b>UZ · RU · EN</b><span data-uz>ko'p tilli interfeyslar</span><span data-en>multilingual interfaces</span></div>
     </div>
   </div>
@@ -139,6 +139,19 @@ html[lang=en] [data-uz]{display:none!important}
   <div class="wrap">
     <div class="kick rv"><span data-uz>Portfolio</span><span data-en>Portfolio</span></div>
     <h2 class="rv"><span data-uz>Tanlangan ishlar</span><span data-en>Selected work</span></h2>
+
+    <article class="proj rv">
+      <div class="shots"><img class="d" src="img/sang-1.webp" alt="SANG Storage landing" loading="lazy"><img class="m" src="img/sang-m.webp" alt="SANG Storage mobile" loading="lazy"></div>
+      <div>
+        <div class="ptype"><span data-uz>Bulutli SaaS · Team Lead</span><span data-en>Cloud SaaS · Team Lead</span></div>
+        <h3>SANG Storage — <span data-uz>S3-mos bulutli ombor</span><span data-en>S3-compatible cloud storage</span></h3>
+        <p data-uz>Tijoriy bulutli obyekt ombori: foydalanuvchi tarif sotib oladi, bucket yaratadi va fayllarni boto3 / AWS SDK / aws-cli bilan yuklaydi — Amazon S3 API bilan to'liq mos. 4 kishilik jamoada Team Lead sifatida storage yadrosi va billingni yozdim.</p>
+        <p data-en>A commercial object storage service: users buy a plan, create buckets and upload files with boto3 / AWS SDK / aws-cli — fully compatible with the Amazon S3 API. I led a team of 4 and built the storage core and billing.</p>
+        <ul data-uz><li>S3 API: SigV4 imzo, presigned URL, multipart va aws-chunked streaming</li><li>SHA-256 deduplikatsiya, atomik kvota, buferlangan trafik hisobi</li><li>Billing: Payme / Click / Stripe webhook'lari (idempotent), balans daftari</li><li>Docker, Nginx, SSL, backup, monitoring, CI va yuklama testlari</li></ul>
+        <ul data-en><li>S3 API: SigV4 signing, presigned URLs, multipart & aws-chunked streaming</li><li>SHA-256 deduplication, atomic quotas, buffered traffic metering</li><li>Billing: idempotent Payme / Click / Stripe webhooks, balance ledger</li><li>Docker, Nginx, SSL, backups, monitoring, CI and load testing</li></ul>
+        <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>Docker</span><span>AWS S3 API</span></div>
+      </div>
+    </article>
 
     <article class="proj rv">
       <div class="shots"><img class="d" src="img/gym-1.webp" alt="PRIME GYM website" loading="lazy"><img class="m" src="img/gym-m.webp" alt="PRIME GYM mobile" loading="lazy"></div>
@@ -183,6 +196,32 @@ html[lang=en] [data-uz]{display:none!important}
     </article>
 
     <article class="proj rv">
+      <div class="shots"><img class="d" src="img/keling-1.webp" alt="Keling invitation templates" loading="lazy"><img class="m" src="img/keling-m.webp" alt="Keling mobile" loading="lazy"></div>
+      <div>
+        <div class="ptype"><span data-uz>Sayt + Telegram bot + Mini App</span><span data-en>Website + Telegram bot + Mini App</span></div>
+        <h3>Keling — <span data-uz>onlayn taklifnomalar</span><span data-en>online invitations</span></h3>
+        <p data-uz>To'y, tug'ilgan kun va boshqa tadbirlar uchun premium onlayn taklifnoma servisi: musiqa, konvert ochilishi, taymer, xarita va mehmonlar javobi — barchasi bitta havolada.</p>
+        <p data-en>A premium online invitation service for weddings, birthdays and other events: music, envelope opening animation, countdown, map and guest RSVPs — all in one link.</p>
+        <ul data-uz><li>13 tadbir turi, 11 dizayn, 3 til, muharrir Mini App ichida ham ishlaydi</li><li>Mehmonlar javobi (RSVP), tilaklar, QR-kod, CSV eksport</li><li>To'lov cheki botda admin tomonidan tasdiqlanadi</li></ul>
+        <ul data-en><li>13 event types, 11 designs, 3 languages; the editor also runs as a Telegram Mini App</li><li>Guest RSVPs, wishes, QR codes, CSV export</li><li>Payment receipts approved by the admin inside the bot</li></ul>
+        <div class="chips"><span>Node.js</span><span>Express</span><span>grammY</span><span>Telegram Mini App</span><span>SQLite</span></div>
+      </div>
+    </article>
+
+    <article class="proj rv">
+      <div class="shots"><img class="d" src="img/oqim-1.webp" alt="Oqim news site" loading="lazy"><img class="m" src="img/oqim-m.webp" alt="Oqim mobile" loading="lazy"></div>
+      <div>
+        <div class="ptype"><span data-uz>Yangiliklar portali + CMS</span><span data-en>News portal + CMS</span></div>
+        <h3>Oqim — <span data-uz>yangiliklar sayti</span><span data-en>news website</span></h3>
+        <p data-uz>Uch qismli yangiliklar sayti: o'quvchilar uchun sayt, mualliflar paneli va sayt egasi paneli.</p>
+        <p data-en>A three-part news website: a public site for readers, an author panel and an owner panel.</p>
+        <ul data-uz><li>7 kategoriya, qidiruv, "Ko'p o'qilgan", ko'rishlar soni, yorug'/qorong'i rejim</li><li>Mualliflar: yangilik qo'shish rasm bilan, tahrirlash, statistika</li><li>Ega: moderatsiya, mualliflarga login berish, diagrammalar</li></ul>
+        <ul data-en><li>7 categories, search, "most read", view counters, light/dark mode</li><li>Authors: publish posts with images, edit, stats</li><li>Owner: moderation, author accounts, charts</li></ul>
+        <div class="chips"><span>Node.js</span><span>JavaScript</span><span>HTML/CSS</span><span>CMS</span></div>
+      </div>
+    </article>
+
+    <article class="proj rv">
       <div class="shots"><img class="d" src="img/mehr-1.webp" alt="Mehr Uyi website" loading="lazy"><img class="m" src="img/mehr-m.webp" alt="Mehr Uyi mobile" loading="lazy"></div>
       <div>
         <div class="ptype"><span data-uz>Landing sayt</span><span data-en>Landing website</span></div>
@@ -205,9 +244,10 @@ html[lang=en] [data-uz]{display:none!important}
     <div class="grid3">
       <div class="svc rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c9cff" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h4><span data-uz>Biznes sayt</span><span data-en>Business website</span></h4><p data-uz>Tez ochiladigan, telefonga mos, Google'da chiqadigan va mijozni harakatga undaydigan sayt.</p><p data-en>Fast, mobile-first, search-friendly websites designed to convert visitors into customers.</p></div>
       <div class="svc rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5ee6b5" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h4><span data-uz>Admin panel / CRM</span><span data-en>Admin panel / CRM</span></h4><p data-uz>Mijozlar, buyurtmalar, to'lovlar va hisobotlar — Excel/PDF eksport bilan.</p><p data-en>Customers, orders, payments and reports — with Excel/PDF export.</p></div>
+      <div class="svc rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5ee6b5" stroke-width="2"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8Z"/></svg></div><h4><span data-uz>Bulutli xizmatlar</span><span data-en>Cloud services</span></h4><p data-uz>S3-mos ombor, API, to'lov tizimlari (Payme/Click/Stripe), Docker va serverga joylash.</p><p data-en>S3-compatible storage, APIs, payments (Payme/Click/Stripe), Docker and deployment.</p></div>
       <div class="svc rv"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c9cff" stroke-width="2"><path d="M22 3 2 11l7 3 3 7 10-18Z"/></svg></div><h4><span data-uz>Telegram bot</span><span data-en>Telegram bot</span></h4><p data-uz>Buyurtma, eslatma, Mini App menyu va saytga ulangan bildirishnomalar.</p><p data-en>Ordering, reminders, Mini App menus and notifications connected to your site.</p></div>
     </div>
-    <div class="stack rv"><span>JavaScript</span><span>Node.js</span><span>Express</span><span>Python</span><span>aiogram</span><span>HTML/CSS</span><span>Telegram Bot API</span><span>SQLite / JSON</span><span>Git</span></div>
+    <div class="stack rv"><span>JavaScript</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>Python</span><span>FastAPI</span><span>aiogram</span><span>React</span><span>HTML/CSS</span><span>Telegram Bot API</span><span>PostgreSQL</span><span>Redis</span><span>SQLite</span><span>Docker</span><span>Nginx</span><span>AWS S3 API</span><span>Git</span></div>
   </div>
 </section>
 
