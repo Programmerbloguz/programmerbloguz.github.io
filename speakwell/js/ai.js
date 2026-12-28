@@ -1,5 +1,5 @@
 // One interface, two engines: Claude inside claude.ai, Gemini with the learner's own free key elsewhere.
-import { IN_CLAUDE, TEXT_MODEL } from './config.js';
+import { IN_CLAUDE, TALK_MODELS, STUDY_MODELS } from './config.js';
 import { lang } from './i18n.js';
 let sample = null;
 const IN = () => ({ uz: 'Uzbek (Latin script)', ru: 'Russian', en: 'simple English' }[lang()] || 'Uzbek (Latin script)');
@@ -9,12 +9,44 @@ export const canAsk = () => !!sample || !!key.get();
 export const engine = () => sample ? 'claude' : key.get() ? 'gemini' : '';
 export const explain = e => ({ not_granted: "Artur ishlashi uchun ruxsat berilmadi. Sahifani yangilab, ruxsat bering.", rate_limited: "Hozircha limit tugadi. Birozdan keyin qayta urinib ko'ring.", key: "Gemini kaliti noto'g'ri. Uni Sozlamalardan tekshiring.", none: "Artur bilan gaplashish uchun Sozlamalarda bepul Gemini kalitini kiriting." }[e?.code] || "Javob kelmadi. Internetni tekshirib, qayta urinib ko'ring.");
 const fail = code => Object.assign(Error(code), { code });
-async function gemini(system, turns, { json, onText } = {}) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${TEXT_MODEL}:${onText ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key.get() }, body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: turns.map(t => ({ role: t.role === 'user' ? 'user' : 'model', parts: [{ text: t.content }] })), generationConfig: json ? { responseMimeType: 'application/json' } : {} }) });
-  if (r.status === 429) throw fail('rate_limited'); if (r.status === 400 || r.status === 403) throw fail('key'); if (!r.ok) throw fail('net');
-  const text = j => j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('') || ''; let t = '';
-  if (!onText) t = text(await r.json()); else { const d = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = ''; for (; ;) { const { value, done } = await d.read(); if (done) break; buf += value; const ls = buf.split('\n'); buf = ls.pop(); for (const l of ls) if (l.startsWith('data:')) { try { t += text(JSON.parse(l.slice(5))); } catch { continue; } onText(t); } } }
-  if (!t) throw fail('empty'); return t;
+// Which models are resting, and until when. Kept on the device, so a used-up model is not asked again on every turn.
+const REST = 'speakwell-rest', resting = () => { try { return JSON.parse(localStorage.getItem(REST)) || {}; } catch { return {}; } };
+const rest = (m, ms) => { try { localStorage.setItem(REST, JSON.stringify({ ...resting(), [m]: Date.now() + ms })); } catch { } };
+// Daily quotas start again at midnight in California.
+const untilReset = () => { const [h, m, s] = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/Los_Angeles', hour12: false }).split(':').map(Number); return (86400 - (h % 24 * 3600 + m * 60 + s) + 60) * 1000; };
+const pause = (status, body) => {
+  if (status === 404) return 864e5; if (status !== 429) return 6e4;
+  if (/PerDay|limit: 0\b/.test(body)) return untilReset(); return (parseFloat(body.match(/"retryDelay":\s*"([\d.]+)s"/)?.[1]) || 60) * 1000;
+};
+const words = j => j.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('') || '';
+async function ask(model, body, onText, wait) {
+  const stop = new AbortController(), late = setTimeout(() => stop.abort(), wait);
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:${onText ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, { method: 'POST', signal: stop.signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key.get() }, body: JSON.stringify(body) });
+    if (!r.ok) throw Object.assign(Error(r.status), { status: r.status, body: await r.text().catch(() => '') });
+    if (!onText) return words(await r.json());
+    const d = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = '', t = '';
+    try { for (; ;) { const { value, done } = await d.read(); if (done) break; buf += value; const ls = buf.split('\n'); buf = ls.pop(); for (const l of ls) if (l.startsWith('data:')) { let x = ''; try { x = words(JSON.parse(l.slice(5))); } catch { } if (x) { clearTimeout(late); t += x; onText(t); } } } } catch (e) { if (!t) throw e; }
+    return t;
+  } finally { clearTimeout(late); }
+}
+// Asks one model after another until one answers, so a finished quota never ends a conversation.
+async function gemini(system, turns, { study, read, onText } = {}) {
+  const until = resting(), now = Date.now(), all = study ? STUDY_MODELS : TALK_MODELS, order = [...all.filter(m => !(until[m] > now)), ...all.filter(m => until[m] > now).sort((a, b) => until[a] - until[b])];
+  let why = 'net', spoken = false; const hear = onText && (t => { spoken = true; onText(t); });
+  for (const m of order) {
+    const open = m.startsWith('gemma'), past = open ? turns.slice(-9) : turns, from = Math.max(0, past.findIndex(t => t.role === 'user'));
+    const body = { systemInstruction: { parts: [{ text: system }] }, contents: past.slice(from).map(t => ({ role: t.role === 'user' ? 'user' : 'model', parts: [{ text: t.content }] })), generationConfig: { ...(read && !open ? { responseMimeType: 'application/json' } : {}), ...(study && !open ? {} : { thinkingConfig: { thinkingLevel: m === 'gemini-3.8-flash' ? 'low' : 'minimal' } }) } };
+    try {
+      let t; const go = () => ask(m, body, hear, study ? 9e4 : 12e3);
+      try { t = await go(); } catch (e) { if (e.status !== 400 || /API.?key/i.test(e.body)) throw e; delete body.generationConfig; t = await go(); }
+      if (!t) { why = 'empty'; continue; } return read ? read(t) : t;
+    } catch (e) {
+      if (spoken) throw fail('net'); if (e.status === 403 || e.status === 400 && /API.?key/i.test(e.body)) throw fail('key');
+      if (e.status) { rest(m, pause(e.status, e.body)); why = e.status === 429 ? 'rate_limited' : why; } else if (e.name === 'AbortError') rest(m, 6e4); else if (e instanceof TypeError) throw fail('net');
+    }
+  }
+  throw fail(why);
 }
 export async function chat(system, turns, { onText, search } = {}) {
   if (sample) {
@@ -25,11 +57,12 @@ export async function chat(system, turns, { onText, search } = {}) {
   if (!key.get()) throw fail('none');
   return gemini(system, turns, { onText });
 }
-export async function askJson(prompt) {
+const readJson = t => JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+export async function askJson(prompt, { quick } = {}) {
   const p = prompt + '\n\nReturn only valid JSON, no markdown fence.';
   if (sample) return sample.json(p, { cache: false });
   if (!key.get()) throw fail('none');
-  return JSON.parse((await gemini('You are a careful English teacher.', [{ role: 'user', content: p }], { json: true })).replace(/^```\w*|```$/g, ''));
+  return gemini('You are a careful English teacher.', [{ role: 'user', content: p }], { study: !quick, read: readJson });
 }
 // The tutor's character, shared by the typed, spoken and live modes.
 export const ARTHUR = ({ name, about, day, topic, grammar, errors, words, mode }) => `You are Arthur, a warm, quick-witted native British English speaker (IELTS band 9) and a demanding personal tutor. You are an AI and say so honestly if asked. You speak only English, except that you may give one short Uzbek translation when the student is really stuck.

@@ -46,11 +46,14 @@ export function press() {
 }
 async function begin() {
   V.unlock(); V.hush(); talk.t0 ||= Date.now(); const c = call = { stage: 'start' }; document.querySelectorAll('.subs .hint').forEach(e => e.remove());
-  if (!IN_CLAUDE && AI.key.get()) return goLive();
+  if (!IN_CLAUDE && AI.key.get()) return goLive(); return turnByTurn(c);
+}
+// Listen, think, speak. Also takes over when a live call cannot go on, so the talk never stops half-way.
+async function turnByTurn(c) {
   // the microphone opens inside this press and stays open until the end
   if (V.canHear()) c.ear = V.openEar({ text: t => heard(c, t), lost: why => { if (call !== c) return; c.lost = why; if (c.stage === 'listen') rest(c); } });
   if (V.own().state !== 'ready') { phase('think'); const show = () => { const { part } = V.own(); state(`Artur ovozi yuklanmoqda, ${Math.round(part * 100)}%. Bu faqat birinchi marta`); }; show(); const tm = setInterval(show, 300); let p = -1, still = 0; await Promise.race([V.warm(), new Promise(r => { const w = setInterval(() => { const q = V.own().part; still = q === p ? still + 1 : 0; p = q; if (still > 25 || call !== c) { clearInterval(w); r(); } }, 1000); })]); clearInterval(tm); if (call !== c) return; state(''); }
-  if (talk.turns.length) return listen();
+  const open = talk.turns.at(-1); if (open?.role === 'user') { talk.turns.pop(); return answer(open.content); } if (open) return listen();
   // the first words need no thinking time
   const t = GREET[Math.random() * GREET.length | 0].replace(/ NAME/g, app.name() ? ' ' + app.name() : '').replace('NAME', app.name() || 'friend'); talk.turns.push({ role: 'assistant', content: t }); keep(); say(t);
 }
@@ -84,13 +87,13 @@ export async function answer(text) {
 /* ---- a real call ---- */
 async function goLive() {
   const c = call, my = talk; state('Ulanmoqda…'); phase('think'); let seen = 0, busy = 0, lastNote = 0;
-  const note = async () => { const u = my.turns.filter(t => t.role === 'user'), t = u.at(-1); if (busy || !t || u.length === seen || t.content.split(/\s+/).length < 6 || Date.now() - lastNote < 15000) return; busy = 1; seen = u.length; lastNote = Date.now(); try { const r = await AI.askJson(AI.notePrompt(t.content)); if (my === talk) { about(String(r.topic || '')); if (r.fix?.good) { addErrors([r.fix], my.n); tip(r.fix); } } } catch { } busy = 0; };
+  const note = async () => { const u = my.turns.filter(t => t.role === 'user'), t = u.at(-1); if (busy || !t || u.length === seen || t.content.split(/\s+/).length < 6 || Date.now() - lastNote < 15000) return; busy = 1; seen = u.length; lastNote = Date.now(); try { const r = await AI.askJson(AI.notePrompt(t.content), { quick: true }); if (my === talk) { about(String(r.topic || '')); if (r.fix?.good) { addErrors([r.fix], my.n); tip(r.fix); } } } catch { } busy = 0; };
   c.live = new Live({ key: AI.key.get(), system: system('live') + (my.turns.length ? '\nEARLIER IN THIS CONVERSATION:\n' + my.turns.slice(-8).map(t => (t.role === 'user' ? 'Student: ' : 'You: ') + split(t.content).say).join('\n') : ''), on: {
     state: s => { if (call !== c) return; phase(s === 'speaking' ? 'speak' : 'listen'); if (s === 'listening') note(); state(s === 'speaking' ? "Artur gapiryapti, gapini bo'lsangiz ham bo'ladi" : 'Eshityapman, gapiring'); },
     text: t => { my.turns = [...(c.old ||= my.turns.slice()), ...t.map(x => ({ ...x }))]; keep(); const a = t.at(-1); if (my !== talk) return; if (a.role === 'user') you(a.content.slice(-160)); else { const s = a.content.match(/[^.!?]+[.!?]*/g)?.slice(-2).join('').trim() || a.content, e = $('.subs .him'); if (e) e.textContent = s; } },
-    end: why => { if (call !== c) return; call = null; phase('idle'); state(why ? 'Suhbat uzildi: ' + why : 'Suhbat tugadi'); } } });
-  const beat = () => { if (call !== c) return; $('.go')?.style.setProperty('--l', c.live.hear?.() || 0); requestAnimationFrame(beat); }; beat();
-  try { await c.live.start(); } catch (e) { hang(); state(/NotAllowed/.test(e.name) ? 'Mikrofonga ruxsat bering va qayta bosing.' : "Ulanib bo'lmadi. Internetni tekshiring."); }
+    end: why => { if (call !== c) return; if (/api.?key/i.test(why)) { call = null; phase('idle'); return state(AI.explain({ code: 'key' })); } c.live = null; turnByTurn(c); } } });
+  const beat = () => { if (call !== c || !c.live) return; $('.go')?.style.setProperty('--l', c.live.hear?.() || 0); requestAnimationFrame(beat); }; beat();
+  try { await c.live.start(); } catch (e) { if (call !== c) return; if (/NotAllowed/.test(e.name)) { hang(); return state('Mikrofonga ruxsat bering va qayta bosing.'); } c.live?.stop(); c.live = null; turnByTurn(c); }
 }
 export function hang() { if (!call) return; const c = call; clearTimeout(c.wait); clearTimeout(c.idle); call = null; c.ear?.close(); c.out?.stop(); c.live?.stop(); V.hush(); phase('idle'); }
 export function finish() { hang(); state(''); const g = $('.go span'); if (g) g.textContent = 'Davom etish'; if (talk.turns.filter(t => t.role === 'user').length) review(); }

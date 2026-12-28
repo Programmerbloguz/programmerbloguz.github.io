@@ -286,9 +286,9 @@ To'g'ri variantni ovoz chiqarib ayting. Endi xato qilmaydigan bo'lsangiz, o'chir
 Hozircha bo'sh. Suhbat, yozish va mashqdagi xatolar o'zi shu yerga tushadi.|Empty for now. Mistakes from talks, writing and practice land here by themselves.|Пока пусто. Ошибки из разговоров, письма и упражнений попадают сюда сами.
 O'zlashtirdim|I've got it|Усвоено
 Artur ovozini yoqish|Switch on Arthur's voice|Включить голос Артура
-Bir marta qilinadi. Bepul, karta so'ralmaydi.|Done once. Free, no card needed.|Делается один раз. Бесплатно, карта не нужна.
+Bir marta qilinadi. Bepul, karta so'ralmaydi. Limit tugasa, Artur o'zi zaxiraga o'tadi.|Done once. Free, no card needed. If a limit runs out, Arthur switches to a backup himself.|Делается один раз. Бесплатно, карта не нужна. Если лимит закончится, Артур сам перейдёт на запасной вариант.
 sahifasini oching va Google hisobingiz bilan kiring.|Open this page and sign in with your Google account.|откройте эту страницу и войдите в аккаунт Google.
-"Create API key" tugmasini bosing, chiqqan kalitdan nusxa oling.|Press "Create API key" and copy the key.|Нажмите «Create API key» и скопируйте ключ.
+Tayyor kalitingizdan nusxa oling. Kalit bo'lmasa, "Create API key" tugmasini bosing.|Copy a key you already have. If there is none, press "Create API key".|Скопируйте готовый ключ. Если его нет, нажмите «Create API key».
 Shu yerga qaytib, pastga qo'ying va saqlang.|Come back here, paste it below and save.|Вернитесь сюда, вставьте его ниже и сохраните.
 Gemini API kaliti|Gemini API key|Ключ Gemini API
 Saqlash va gaplashish|Save and talk|Сохранить и говорить

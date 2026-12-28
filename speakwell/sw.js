@@ -1,4 +1,4 @@
-const C = 'speakwell-5';
+const C = 'speakwell-6';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'css/app.css', 'js/app.js']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 // Pages and code: network first, so updates arrive at once. Audio: cache first.
