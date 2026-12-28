@@ -7,7 +7,6 @@ export const LIVE_MODELS = ['gemini-4-live', 'gemini-3.8-live', 'gemini-3.1-flas
 const FLASH = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview'];                 // strongest, 20 answers a day each
 const QUICK = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemma-4-31b-it', 'gemma-4-26b-a4b-it']; // 500, 500, 14 400 and 14 400 a day
 export const TALK_MODELS = [...QUICK, ...FLASH], STUDY_MODELS = [...FLASH, ...QUICK];
-export const LIVE_VOICE = 'Charon';
 export const IN_CLAUDE = !!window.claude?.use;
 
 export const ABOUT = '';               // a starting text for "about me"; each learner edits it in the profile

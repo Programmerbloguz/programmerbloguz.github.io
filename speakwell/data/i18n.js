@@ -934,6 +934,18 @@ Mikrofonga ruxsat yo'q. Brauzer sozlamasidan yoqing yoki yozing.|The microphone 
 Ulanib bo'lmadi. Internetni tekshiring.|Could not connect. Check the internet.|Нет соединения. Проверьте интернет.
 Bu brauzer ovozni tanimaydi. Chrome yoki Safari oching yoki shu yerga yozing|This browser cannot recognise speech. Open Chrome or Safari, or type here|Этот браузер не распознаёт речь. Откройте Chrome или Safari или пишите здесь
 Eshityapman, bemalol gapiring|I'm listening, take your time|Слушаю, говорите спокойно
+Shoshilmang, kutaman. Gapingiz tugasa, bosishingiz ham mumkin|Take your time, I'm waiting. You can also press when you finish|Не спешите, я подожду. Закончив, можно нажать
+O'ylab qolsam, Artur kutsin|When I stop to think, Arthur waits|Когда я думаю, Артур ждёт
+Kamroq|Less|Меньше
+O'rtacha|Medium|Средне
+Ko'proq|More|Больше
+Ovozi|His voice|Его голос
+Ovozni eshitish uchun internet kerak. Tanlov keyingi suhbatdan boshlab ishlaydi.|You need the internet to hear a voice. Your choice works from the next talk.|Чтобы послушать голос, нужен интернет. Выбор действует со следующего разговора.
+Silliq va sokin|Smooth and calm|Плавный и спокойный
+Samimiy|Friendly|Дружелюбный
+Bosiq, shoshilmaydi|Easy-going, unhurried|Неторопливый
+Aniq va tiniq|Clear|Чёткий
+Ovoz ochilmadi. Birozdan keyin qayta urinib ko'ring.|The voice did not open. Try again in a moment.|Голос не открылся. Попробуйте чуть позже.
 Eshityapman, gapiring|I'm listening, speak|Слушаю, говорите
 Eshityapman|I'm listening|Слушаю
 Mikrofonga ruxsat bering va qayta bosing.|Allow the microphone and press again.|Разрешите микрофон и нажмите снова.

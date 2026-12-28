@@ -3,7 +3,7 @@
 import { IN_CLAUDE } from './config.js';
 import { $, esc } from './util.js';
 import { S, save, mark, addErrors } from './store.js';
-import { Live } from './live.js';
+import { Live, WAIT, findVoices } from './live.js';
 import { Living } from './living.js';
 import { icon } from './art.js';
 import * as V from './voice.js';
@@ -34,6 +34,7 @@ export function vTalk(main, { n, k, brief = '', hint = '', back }) {
 <form id="say" hidden><textarea id="msg" rows="1" lang="en" placeholder="Inglizcha yozing" aria-label="Xabar"></textarea><button class="send" aria-label="Yuborish">${icon('send')}</button></form>
 <div class="orb">${can ? `<button class="go" data-go>${icon('mic')}<span>${last ? 'Davom etish' : 'Suhbatni boshlash'}</span></button>` : `<a class="go" href="#kalit" style="text-decoration:none">${icon('mic')}<span>Suhbatni yoqish</span></a>`}<p id="st" role="status">${can ? (last ? '' : "Bir marta bosing va gaplashavering.") : 'Bir martalik sozlash, 2 daqiqa, bepul.'}</p><div class="bar"><button class="line" data-hangup>Tugatish</button></div></div></div>`;
   const box = $('[data-hold]'); box.setAttribute('data-living', ''); face = new Living(box, 'arthur', { foc: [.487, .5], fade: innerHeight > innerWidth ? .5 : .55, zoom: 1.02, max: 1.6 }); face.meter = () => call?.live ? call.live.level() : V.own().state === 'ready' ? V.level() : Math.max(0, .42 + .4 * Math.sin(performance.now() / 76) + .3 * Math.sin(performance.now() / 130));
+  if (!IN_CLAUDE && AI.key.get()) findVoices(AI.key.get()); // before the press: on iPhone nothing may stand between the press and the microphone
   if (IN_CLAUDE || !AI.key.get()) { V.warm(); offVoice?.(); offVoice = V.onOwn((s, p) => { if (!call && s === 'loading' && p < 1) state(`Artur ovozi yuklanmoqda, ${Math.round(p * 100)}%. Bu faqat birinchi marta`); else if (!call && s === 'ready' && $('#st')?.textContent.startsWith('Artur ovozi')) state(''); }); }
 }
 let offVoice = null;
@@ -41,7 +42,7 @@ export function leave() { hang(); offVoice?.(); offVoice = null; face?.stop(); f
 /* ---- the loop: one press opens it, "Tugatish" closes it, no presses in between ---- */
 export function press() {
   if (!call) return begin(); const c = call;
-  if (c.live) { c.live.muted = !c.live.muted; return state(c.live.muted ? "Mikrofon o'chiq. Yoqish uchun bosing" : 'Eshityapman, gapiring'); }
+  if (c.live) { if (c.live.held && !c.live.busy()) return; if (c.live.cut() || c.live.done(true)) return; c.live.muted = !c.live.muted; return state(c.live.muted ? "Mikrofon o'chiq. Yoqish uchun bosing" : LISTENING); }
   if (c.stage === 'speak') { c.cut = true; c.out?.stop(); V.hush(); return listen(); } if (c.stage === 'listen' && c.said?.trim()) return finishTurn(); if (c.stage === 'rest') { c.ear?.retry?.(); return listen(); }
 }
 async function begin() {
@@ -66,13 +67,14 @@ function rest(c) {
 function heard(c, t) { if (call !== c || c.stage !== 'listen' || t === c.said) return; c.said = t; c.beat = 1; you(t); clearTimeout(c.idle); clearTimeout(c.wait); c.wait = setTimeout(finishTurn, pause(t)); }
 function listen() {
   const c = call; if (!c) return; c.cut = false; c.said = ''; if (!c.ear) { c.stage = 'rest'; phase('rest'); $('#say').hidden = false; $('#msg').focus(); return state('Bu brauzer ovozni tanimaydi. Chrome yoki Safari oching yoki shu yerga yozing'); }
-  c.stage = 'listen'; phase('listen'); you(''); state('Eshityapman, bemalol gapiring'); if (c.lost) { const w = c.lost; c.lost = ''; if (/denied|not.allowed|not_granted|unavailable/.test(w)) { c.lost = w; return rest(c); } }
+  c.stage = 'listen'; phase('listen'); you(''); state(LISTENING); if (c.lost) { const w = c.lost; c.lost = ''; if (/denied|not.allowed|not_granted|unavailable/.test(w)) { c.lost = w; return rest(c); } }
   cancelAnimationFrame(raf); const pulse = () => { if (call !== c || c.stage !== 'listen') return; c.beat = (c.beat || 0) * .93; $('.go')?.style.setProperty('--l', Math.max(c.beat, .12 + .08 * Math.sin(performance.now() / 420))); raf = requestAnimationFrame(pulse); }; pulse();
   c.ear.resume(lastSaid()); clearTimeout(c.idle); if ((c.nudged || 0) < 2) c.idle = setTimeout(() => { if (call !== c || c.stage !== 'listen' || c.said) return; c.ear.pause(); say(NUDGE[c.nudged = (c.nudged || 0) + 1, (Math.random() * NUDGE.length) | 0]); }, 22000);
 }
 const NUDGE = ["Take your time. Just say the first thing that comes to mind.", "I'm still here. Even one short sentence is fine.", "No rush. You could start with: I think."];
-// A learner stops to think: wait longer after a short or unfinished phrase, answer fast after a full one.
-const pause = t => { const w = t.trim().split(/\s+/); return /\b(and|but|because|so|or|the|a|an|to|of|in|um|uh|i|is|my|that|with|for)$/i.test(t.trim()) ? 2600 : w.length < 4 ? 1700 : 1050; };
+const LISTENING = "Shoshilmang, kutaman. Gapingiz tugasa, bosishingiz ham mumkin";
+// A learner stops to think: wait much longer after an unfinished phrase. This recogniser writes no full stops, so length and the last word decide.
+const pause = t => { const w = WAIT[app.conf().wait] || WAIT.calm, n = t.trim().split(/\s+/).length; return /\b(and|but|because|so|or|the|a|an|to|of|in|on|at|um+|uh+|er+|i|is|are|was|were|am|have|has|my|your|that|which|when|if|with|for|like|very|about|think|mean|example)$/i.test(t.trim()) ? w[2] : n > 7 ? w[0] + 300 : w[1] - 500; };
 function finishTurn() { const c = call; if (!c || c.stage !== 'listen') return; const t = c.said.trim(); if (!t) return; c.nudged = 0; answer(t); }
 export async function answer(text) {
   text = text.trim(); if (!text) return; if (!call) { call = { stage: 'think' }; talk.t0 ||= Date.now(); } const c = call, my = talk; if (c.live) return c.live.say?.(text); clearTimeout(c.wait); clearTimeout(c.idle); c.ear?.pause(); V.hush(); c.stage = 'think'; c.cut = false; phase('think'); you(text); state('');
@@ -88,8 +90,9 @@ export async function answer(text) {
 async function goLive() {
   const c = call, my = talk; state('Ulanmoqda…'); phase('think'); let seen = 0, busy = 0, lastNote = 0;
   const note = async () => { const u = my.turns.filter(t => t.role === 'user'), t = u.at(-1); if (busy || !t || u.length === seen || t.content.split(/\s+/).length < 6 || Date.now() - lastNote < 15000) return; busy = 1; seen = u.length; lastNote = Date.now(); try { const r = await AI.askJson(AI.notePrompt(t.content), { quick: true }); if (my === talk) { about(String(r.topic || '')); if (r.fix?.good) { addErrors([r.fix], my.n); tip(r.fix); } } } catch { } busy = 0; };
-  c.live = new Live({ key: AI.key.get(), system: system('live') + (my.turns.length ? '\nEARLIER IN THIS CONVERSATION:\n' + my.turns.slice(-8).map(t => (t.role === 'user' ? 'Student: ' : 'You: ') + split(t.content).say).join('\n') : ''), on: {
-    state: s => { if (call !== c) return; phase(s === 'speaking' ? 'speak' : 'listen'); if (s === 'listening') note(); state(s === 'speaking' ? "Artur gapiryapti, gapini bo'lsangiz ham bo'ladi" : 'Eshityapman, gapiring'); },
+  const o = app.conf();
+  c.live = new Live({ key: AI.key.get(), voice: o.voice, wait: o.wait, system: system('live') + (my.turns.length ? '\nEARLIER IN THIS CONVERSATION:\n' + my.turns.slice(-8).map(t => (t.role === 'user' ? 'Student: ' : 'You: ') + split(t.content).say).join('\n') : ''), on: {
+    state: s => { if (call !== c) return; phase(s === 'speaking' ? 'speak' : s === 'thinking' ? 'think' : 'listen'); if (s === 'listening') note(); state(s === 'speaking' ? "Artur gapiryapti, gapini bo'lsangiz ham bo'ladi" : s === 'thinking' ? '' : LISTENING); },
     text: t => { my.turns = [...(c.old ||= my.turns.slice()), ...t.map(x => ({ ...x }))]; keep(); const a = t.at(-1); if (my !== talk) return; if (a.role === 'user') you(a.content.slice(-160)); else { const s = a.content.match(/[^.!?]+[.!?]*/g)?.slice(-2).join('').trim() || a.content, e = $('.subs .him'); if (e) e.textContent = s; } },
     end: why => { if (call !== c) return; if (/api.?key/i.test(why)) { call = null; phase('idle'); return state(AI.explain({ code: 'key' })); } c.live = null; turnByTurn(c); } } });
   const beat = () => { if (call !== c || !c.live) return; $('.go')?.style.setProperty('--l', c.live.hear?.() || 0); requestAnimationFrame(beat); }; beat();
