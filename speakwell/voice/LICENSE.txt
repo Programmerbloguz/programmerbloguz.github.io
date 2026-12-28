@@ -1,0 +1,3 @@
+Arthur's voice: en_GB "miro" for Piper by OpenVoiceOS, https://huggingface.co/OpenVoiceOS/pipertts_en-GB_miro
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changes: weights stored as 16-bit floats and split into two files (artur-0.bin, artur-1.bin). Free personal use only, not for sale.

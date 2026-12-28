@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Speakwell</title>
+<meta name="claude:search" content="A daily English course for Uzbek speakers: 122 dated days, each a guided lesson that moves from words to listening, grammar, reading, speaking and writing. One press starts a hands-free spoken conversation with Arthur, an AI tutor with a British voice, with subtitles and corrections aimed at IELTS speaking 8.5 to 9. A library of over 200 reading, listening and writing tasks, a fast two-way dictionary, a word bank by topic, videos, eight 3D train games, a profile with a dated activity log. Interface in Uzbek, English and Russian, day and night modes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2149b8">
+<meta name="apple-mobile-web-app-title" content="Speakwell">
+<meta name="description" content="Ingliz tili: 122 kunlik reja va ovozli ustoz Artur">
+<script>(function(d){try{var s=(JSON.parse(localStorage.getItem('speakwell:set'))||{}).v||{},m=s.theme||'auto';if(m=='day'||m=='auto'&&matchMedia('(prefers-color-scheme:light)').matches)d.dataset.look='day';if(s.lang)d.lang=s.lang}catch(e){}})(document.documentElement)</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..900&family=Onest:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top"><a class="logo" href="#bugun" aria-label="Speakwell"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffc928" d="M9 3h14a7 7 0 017 7v8a7 7 0 01-7 7h-6l-7 5v-5H9a7 7 0 01-7-7v-8a7 7 0 017-7z"/><path fill="none" stroke="#13224f" stroke-width="3" stroke-linecap="round" d="M9 13v2M14 10v8M19 12v4M24 13v2"/></svg><span>Speakwell</span></a>
+<div class="langs" role="group" aria-label="Til"><button data-lang="uz" aria-label="O'zbekcha">UZ</button><button data-lang="en" aria-label="English">EN</button><button data-lang="ru" aria-label="Русский">RU</button><i class="thumb" aria-hidden="true"><svg class="uz" viewBox="0 0 30 30"><path fill="#0099b5" d="M0 0h30v10H0z"/><path fill="#fff" d="M0 10h30v10H0z"/><path fill="#1eb53a" d="M0 20h30v10H0z"/><path fill="#ce1126" d="M0 9.300h30v1.400H0zM0 19.300h30v1.400H0z"/><path fill="#fff" d="M12.500 2.200a3.100 3.100 0 100 5.800 3.600 3.600 0 010-5.800z"/><path fill="#fff" d="M16 6.200h1.500v1.500H16zM19 6.200h1.500v1.500H19zM19 3h1.500v1.500H19z"/></svg><svg class="en" viewBox="0 0 30 30"><path fill="#012169" d="M0 0h30v30H0z"/><path stroke="#fff" stroke-width="6" d="M0 0l30 30M30 0L0 30"/><path stroke="#c8102e" stroke-width="2.200" d="M0 0l30 30M30 0L0 30"/><path stroke="#fff" stroke-width="9" d="M15 0v30M0 15h30"/><path stroke="#c8102e" stroke-width="5" d="M15 0v30M0 15h30"/></svg><svg class="ru" viewBox="0 0 30 30"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#0039a6" d="M0 10h30v10H0z"/><path fill="#d52b1e" d="M0 20h30v10H0z"/></svg></i></div>
+<button class="tog" data-theme aria-label="Kunduzgi yoki tungi rejim"><svg class="stars" viewBox="0 0 64 36" aria-hidden="true"><circle cx="42" cy="11" r="1.700"/><circle cx="53" cy="17" r="1.300"/><circle cx="44" cy="25" r="1.200"/></svg><svg class="cloud" viewBox="0 0 64 36" aria-hidden="true"><path d="M7 36a6 6 0 013-10 6 6 0 0111-2 6 6 0 019 6l1 6z"/></svg><i class="orbit"></i></button></header>
+<nav id="nav" aria-label="Asosiy"><i class="pill" aria-hidden="true"></i>
+<a href="#bugun"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Bugun</span></a>
+<a href="#mashq"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2.500 7 2.500 10 0v-5M21 9v6"/></svg><span>Mashqlar</span></a>
+<a href="#artur" class="mid"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v9H9zM5 11c0 9 14 9 14 0M12 18v3"/></svg><span>Artur</span></a>
+<a href="#reja"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Reja</span></a>
+<a href="#sozlama"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>Profil</span></a></nav>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
